@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Samer Printing - الطلبات</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "secondary-fixed-dim": "#b0c8eb",
+                "on-secondary-fixed": "#001c37",
+                "on-primary-fixed-variant": "#7f2b00",
+                "surface-container-high": "#e7e8e9",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "tertiary": "#000f24",
+                "primary-container": "#451400",
+                "on-primary": "#ffffff",
+                "on-tertiary-fixed": "#001c3b",
+                "tertiary-fixed": "#d5e3ff",
+                "on-secondary-fixed-variant": "#314865",
+                "on-secondary": "#ffffff",
+                "on-surface-variant": "#43474d",
+                "inverse-surface": "#2e3132",
+                "on-tertiary-fixed-variant": "#124782",
+                "surface-dim": "#d9dadb",
+                "surface-variant": "#e1e3e4",
+                "surface-container": "#edeeef",
+                "surface": "#f8f9fa",
+                "on-secondary-container": "#49617f",
+                "secondary-container": "#c4dcff",
+                "on-tertiary-container": "#628ccb",
+                "on-primary-container": "#ea5f1c",
+                "on-error-container": "#93000a",
+                "outline": "#74777e",
+                "inverse-on-surface": "#f0f1f2",
+                "surface-container-lowest": "#ffffff",
+                "secondary": "#49607e",
+                "tertiary-container": "#00244a",
+                "surface-container-low": "#f3f4f5",
+                "on-primary-fixed": "#370e00",
+                "primary-fixed-dim": "#ffb599",
+                "outline-variant": "#c4c6ce",
+                "on-tertiary": "#ffffff",
+                "tertiary-fixed-dim": "#a7c8ff",
+                "surface-bright": "#f8f9fa",
+                "on-error": "#ffffff",
+                "surface-tint": "#a63b00",
+                "on-surface": "#191c1d",
+                "background": "#f8f9fa",
+                "primary-fixed": "#ffdbce",
+                "on-background": "#191c1d",
+                "surface-container-highest": "#e1e3e4",
+                "secondary-fixed": "#d2e4ff",
+                "inverse-primary": "#ffb599",
+                "primary": "#210600"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["IBM Plex Sans Arabic"],
+                "label": ["IBM Plex Sans Arabic"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-nav { border-right: 4px solid #ea5f1c; background-color: rgba(234, 95, 28, 0.05); color: #ea5f1c; font-weight: 700; }
+        .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); }
+        .ghost-border { border-bottom: 1px solid rgba(196, 198, 206, 0.15); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed right-0 top-0 border-l-0 bg-slate-50 dark:bg-slate-900 flex flex-col h-full py-6 z-50">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-tertiary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-white" data-icon="architecture">architecture</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-[#000f24] font-manrope">Samer Printing</h1>
+<p class="text-xs text-slate-500">Architectural Ledger</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out font-['IBM_Plex_Sans_Arabic'] text-sm font-medium" href="order.html">
+<span class="material-symbols-outlined ml-3" data-icon="add_box">add_box</span>
+<span>عمل طلب</span>
+</a>
+<a class="flex items-center px-6 py-3 text-[#ea5f1c] font-bold border-r-4 border-[#ea5f1c] bg-orange-50 dark:bg-orange-900/10 transition-all duration-200 ease-in-out font-['IBM_Plex_Sans_Arabic'] text-sm font-medium" href="orders.html">
+<span class="material-symbols-outlined ml-3" data-icon="list_alt" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+<span>طلبات</span>
+</a>
+<a class="flex items-center px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out font-['IBM_Plex_Sans_Arabic'] text-sm font-medium" href="receipts.html">
+<span class="material-symbols-outlined ml-3" data-icon="receipt_long">receipt_long</span>
+<span>فواتير</span>
+</a>
+<div class="mt-auto pt-10">
+<a class="flex items-center px-6 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 ease-in-out font-['IBM_Plex_Sans_Arabic'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined ml-3" data-icon="logout">logout</span>
+<span>تسجيل خروج</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- TopNavBar Component -->
+<header class="fixed top-0 left-0 right-64 bg-[#000f24] dark:bg-[#000f24] flex justify-between items-center px-8 h-16 shadow-lg shadow-[#000f24]/20 z-40">
+<div class="flex items-center flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="w-full bg-slate-800/50 border-none rounded-lg py-2 pr-10 pl-4 text-sm text-white focus:ring-1 focus:ring-on-primary-container placeholder-slate-500" placeholder="البحث عن طلب (رقم الطلب، اسم العميل)..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-300">
+<button class="material-symbols-outlined hover:text-[#ea5f1c] transition-colors" data-icon="notifications">notifications</button>
+<div class="h-8 w-8 rounded-full bg-on-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="mr-64 pt-24 pb-12 px-10">
+<!-- Header Section -->
+<section class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-3xl font-black font-manrope text-tertiary tracking-tight mb-2">سجل الطلبات</h2>
+<p class="text-on-surface-variant text-sm">إدارة وتتبع طلبات الطباعة المعمارية والتجارية</p>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-lg text-sm font-medium hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                    تصفية متقدمة
+                </button>
+<button class="flex items-center gap-2 bg-gradient-to-r from-on-primary-container to-[#c24b12] text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-md shadow-on-primary-container/20 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                    طلب جديد
+                </button>
+</div>
+</section>
+<!-- Stats Grid (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-r-4 border-on-primary-container">
+<p class="text-xs text-on-surface-variant font-bold mb-1">قيد التنفيذ</p>
+<div class="flex justify-between items-end">
+<span class="text-2xl font-black font-manrope text-tertiary">24</span>
+<span class="material-symbols-outlined text-on-primary-container opacity-20 text-4xl" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-r-4 border-emerald-500">
+<p class="text-xs text-on-surface-variant font-bold mb-1">جاهز للتسليم</p>
+<div class="flex justify-between items-end">
+<span class="text-2xl font-black font-manrope text-tertiary">12</span>
+<span class="material-symbols-outlined text-emerald-500 opacity-20 text-4xl" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-r-4 border-blue-500">
+<p class="text-xs text-on-surface-variant font-bold mb-1">تم الاستلام</p>
+<div class="flex justify-between items-end">
+<span class="text-2xl font-black font-manrope text-tertiary">184</span>
+<span class="material-symbols-outlined text-blue-500 opacity-20 text-4xl" data-icon="local_shipping">local_shipping</span>
+</div>
+</div>
+<div class="bg-tertiary p-6 rounded-xl shadow-lg shadow-tertiary/20">
+<p class="text-xs text-slate-400 font-bold mb-1">إجمالي اليوم</p>
+<div class="flex justify-between items-end">
+<span class="text-2xl font-black font-manrope text-white">4,250 SR</span>
+<span class="material-symbols-outlined text-white opacity-20 text-4xl" data-icon="payments">payments</span>
+</div>
+</div>
+</section>
+<!-- Orders Table Section -->
+<section class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm">
+<table class="w-full text-right border-collapse">
+<thead>
+<tr class="bg-tertiary text-surface text-sm font-semibold">
+<th class="py-5 px-6 font-manrope">ID</th>
+<th class="py-5 px-6">العميل</th>
+<th class="py-5 px-6">تاريخ الطلب</th>
+<th class="py-5 px-6">موعد الاستلام</th>
+<th class="py-5 px-6 text-center">إجمالي المبلغ</th>
+<th class="py-5 px-6 text-center">المبلغ المدفوع</th><th class="py-5 px-6 text-center">حالة الدفع</th>
+<th class="py-5 px-6 text-center">الحالة</th>
+<th class="py-5 px-6 text-center">تفاصيل الطلب</th>
+<th class="py-5 px-6 text-left">تحديث حالة الطلب</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container-low transition-colors ghost-border">
+<td class="py-6 px-6 font-manrope font-bold text-tertiary">#OR-8842</td>
+<td class="py-6 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a man in business attire with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdHJbOn22ztYrwGWhf9FkrA2mQBauPnwYH_JY8RKwg_rvRS9IN7_QD2rURWwa_PERz-n3DPPvZWrmlMY0KybkHBoQu6pTo8OTdl_x2qRqsxevF8F2HEq_mkPR0civSRHxZ3A3Y8d6NpeyI93cHhUz3pMPgyTfEsHXyGxAbPICVc5GYO2nA_9GpviCMffeZKoER41tyiSut9mxGjm9j733PHYKiDy8yqyaY_TuiGkywL48JzOdc6o0b8wpkyOGQaRZVtvvZa1x51F4"/>
+</div>
+<span class="font-bold">أحمد محمود العمودي</span>
+</div>
+</td>
+<td class="py-6 px-6 text-on-surface-variant">24 مايو 2024</td>
+<td class="py-6 px-6 text-tertiary font-bold">26 مايو 2024</td>
+<td class="py-6 px-6 text-center font-bold text-tertiary">1,200 SR</td>
+<td class="py-6 px-6 text-center text-emerald-600 font-bold">1,200 SR</td><td class="py-6 px-6">
+<div class="flex justify-center">
+<span class="px-2 py-1 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">مدفوع</span>
+</div>
+</td>
+<td class="py-6 px-6">
+<div class="flex justify-center">
+<span class="px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-on-primary-container border border-orange-100">قيد التنفيذ</span>
+</div>
+</td>
+<td class="py-6 px-6 text-center">
+<button class="text-tertiary hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+<td class="py-6 px-6 text-left">
+<button class="flex items-center gap-1 bg-surface-container-high px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-outline-variant/30 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="sync_alt">sync_alt</span>
+                                تحديث
+                            </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-container-low transition-colors ghost-border bg-surface-container-low/30">
+<td class="py-6 px-6 font-manrope font-bold text-tertiary">#OR-8841</td>
+<td class="py-6 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a woman with a confident smile in minimalist studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXEIRw4hx2NJ98Y9xIEjsyW7HZhuzmMim7ZTvPTVvAmkzn2u248YDvq2Ps_01tCcG0DZQPCYkdzc-6fIqd8cV2h1cIVTW6HxLpevvd9La21R4BwFBlPvapqTLYAc1hJq8rwNo5wIBb5EGOf2b4SQvZTKNZa-i-8C73Y2bp7uzKVII0d56oLu4FG0JxJy-X3Or2zWQsbjzZl3sovbwSwJW7DsEkMfY2LohJiQA3k5mdyBf6p6Uj8Q7GphurZk29_-gxcL4xNE7HzBw"/>
+</div>
+<span class="font-bold">سارة خالد</span>
+</div>
+</td>
+<td class="py-6 px-6 text-on-surface-variant">23 مايو 2024</td>
+<td class="py-6 px-6 text-tertiary font-bold">24 مايو 2024</td>
+<td class="py-6 px-6 text-center font-bold text-tertiary">850 SR</td>
+<td class="py-6 px-6 text-center text-orange-600 font-bold">400 SR</td><td class="py-6 px-6">
+<div class="flex justify-center">
+<span class="px-2 py-1 rounded text-[10px] font-bold bg-orange-100 text-orange-800">مدفوع جزئياً</span>
+</div>
+</td>
+<td class="py-6 px-6">
+<div class="flex justify-center">
+<span class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-100">جاهز للتسليم</span>
+</div>
+</td>
+<td class="py-6 px-6 text-center">
+<button class="text-tertiary hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+<td class="py-6 px-6 text-left">
+<button class="flex items-center gap-1 bg-surface-container-high px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-outline-variant/30 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="sync_alt">sync_alt</span>
+                                تحديث
+                            </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-container-low transition-colors ghost-border">
+<td class="py-6 px-6 font-manrope font-bold text-tertiary">#OR-8839</td>
+<td class="py-6 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="portrait of a man with spectacles looking professional in a bright architectural studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcF-qSCtYOv9zAydbWTHd_nfjvrInGCQc0CqLywAOmt5i8L-ReMVr5VrYPK7g6cCpUWX4Ee53copyRfGbRQMCJMiEybk3NCDzC4i21BIfZMme_Nf7IHWAp9rrX5-lqGvdt7JJACNz0Sh6WOl6ZrowFW_GsC3BnOFF3G5VF3aa1YVKG13sB5536OsATJF3tQzM_bjPPewlr-MhD2O_KxnEuQ738vD_olLXGELhRNjXPEVxADdHczHPITnTYz2tnxxHyaP5hIjcgeQQ"/>
+</div>
+<span class="font-bold">مكتب الواحة للاستشارات</span>
+</div>
+</td>
+<td class="py-6 px-6 text-on-surface-variant">22 مايو 2024</td>
+<td class="py-6 px-6 text-tertiary font-bold">25 مايو 2024</td>
+<td class="py-6 px-6 text-center font-bold text-tertiary">2,100 SR</td>
+<td class="py-6 px-6 text-center text-slate-400 font-bold">0 SR</td><td class="py-6 px-6">
+<div class="flex justify-center">
+<span class="px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-800">غير مدفوع</span>
+</div>
+</td>
+<td class="py-6 px-6">
+<div class="flex justify-center">
+<span class="px-3 py-1.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100">تم الاستلام</span>
+</div>
+</td>
+<td class="py-6 px-6 text-center">
+<button class="text-tertiary hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+<td class="py-6 px-6 text-left">
+<button class="flex items-center gap-1 bg-surface-container-high px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-outline-variant/30 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="sync_alt">sync_alt</span>
+                                تحديث
+                            </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-surface-container-low transition-colors ghost-border bg-surface-container-low/30">
+<td class="py-6 px-6 font-manrope font-bold text-tertiary">#OR-8835</td>
+<td class="py-6 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a man in casual business wear with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATuhwowz0cYJKBcPHC6ultk4H6iOt0TVuNZjNR4r4W-v0cDqbQL0E2CtinoaA-v8aLcsmkM-uZB1oES5VsYrJ-D7eOCxFGtJj-6D5ROnL18EsnVYjAsgwJCLMu8YzWDaCKJqN5jP-vmNT-d_LowXlF_W4HLizd1Gba4XlZV7vzZMq15-g4EnHibQHlDLr4H_4XH3cxb7j9Fzkt-DCfIiGjmDmsJ33ZieY0AdgVaEd8Fw7TKV2m87hbJ6daRVpD_P534PgI4qDBU1g"/>
+</div>
+<span class="font-bold">فيصل بن سعيد</span>
+</div>
+</td>
+<td class="py-6 px-6 text-on-surface-variant">20 مايو 2024</td>
+<td class="py-6 px-6 text-tertiary font-bold">28 مايو 2024</td>
+<td class="py-6 px-6 text-center font-bold text-tertiary">600 SR</td>
+<td class="py-6 px-6 text-center text-emerald-600 font-bold">600 SR</td><td class="py-6 px-6">
+<div class="flex justify-center">
+<span class="px-2 py-1 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">مدفوع</span>
+</div>
+</td>
+<td class="py-6 px-6">
+<div class="flex justify-center">
+<span class="px-3 py-1.5 rounded-full text-xs font-bold bg-orange-50 text-on-primary-container border border-orange-100">قيد التنفيذ</span>
+</div>
+</td>
+<td class="py-6 px-6 text-center">
+<button class="text-tertiary hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+<td class="py-6 px-6 text-left">
+<button class="flex items-center gap-1 bg-surface-container-high px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-outline-variant/30 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="sync_alt">sync_alt</span>
+                                تحديث
+                            </button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-6 flex justify-between items-center bg-surface-container-low/20">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white transition-colors text-tertiary">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-tertiary text-white font-manrope font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white transition-colors text-tertiary">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white transition-colors text-tertiary">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-white transition-colors text-tertiary">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+</div>
+<p class="text-xs text-on-surface-variant font-medium">عرض 1-10 من أصل 242 طلب</p>
+</div>
+</section>
+</main>
+<!-- FAB for Quick Order Entry (Contextual) -->
+<button class="fixed bottom-8 left-8 w-14 h-14 bg-on-primary-container text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform z-50">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</body></html>
